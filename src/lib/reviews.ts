@@ -6,7 +6,7 @@
  *
  * Piano di implementazione:
  *  1. Creare una API key (Places API) e ottenere il Place ID dell'attività.
- *  2. Valorizzare GOOGLE_PLACES_API_KEY e GOOGLE_PLACE_ID (vedi .env.example).
+ *  2. Valorizzare GOOGLE_PLACES_API_KEY e GOOGLE_PLACE_ID.
  *  3. Chiamare https://places.googleapis.com/v1/places/{placeId}
  *     con header `X-Goog-Api-Key` e `X-Goog-FieldMask: reviews,rating,userRatingCount`
  *     in fase di build (nel frontmatter di Astro, così la chiave non va al browser).

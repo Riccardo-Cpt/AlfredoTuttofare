@@ -34,7 +34,7 @@ npm run preview    # anteprima della build
   (`ritratto`, `al-lavoro`, `serramenti`, `fabbro`, `legno`, `manutenzione`).
   Se cambi estensione (es. `.jpg`), aggiorna i percorsi in `site.ts` e in `src/pages/servizi.astro`.
 - **Recensioni Google (TO BE):** il flag `site.reviews.enabled` è `false` e `src/lib/reviews.ts`
-  è solo predisposto. Variabili previste in `.env.example`: `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID`.
+  è solo predisposto. Quando verranno implementate serviranno `GOOGLE_PLACES_API_KEY` e `GOOGLE_PLACE_ID` (da impostare come secret sull'hosting, non servono per la mappa).
 
 ## Deploy
 
