@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Reviews from '../components/Reviews.astro';
+import { site, mainServices } from '../config/site';
+
+const tel = `tel:${site.phone.replace(/\s/g, '')}`;
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=${site.mapZoom}&output=embed`;
+const qualities = [
+  { title: 'Attento al dettaglio', text: 'Ogni lavoro è rifinito con precisione, perché i dettagli fanno la differenza.' },
+  { title: 'Rispettoso dei tempi', text: 'Si concordano le date e si rispettano: niente attese infinite né cantieri che si trascinano.' },
+  { title: 'Simpatico e disponibile', text: 'Un professionista con cui lavorare è un piacere, oltre che una garanzia.' },
+];
+---
+
+<Base title="Serramenti, fabbro e manutenzione" description={`${site.name}: serramentista, fabbro, lavori in legno e manutenzione civile. ${site.serviceArea}.`}>
+  <section class="hero">
+    <div class="container two-col">
+      <div>
+        <h1>{site.name}</h1>
+        <p class="lead">{site.tagline}</p>
+        <p>
+          <a class="btn" href={tel}>Chiama {site.phone}</a>
+          <a class="btn outline" href="/servizi">Scopri i servizi</a>
+        </p>
+      </div>
+      <img src={site.photos.portrait} alt={`Ritratto di ${site.name}`} width="480" height="480" />
+    </div>
+  </section>
+
+  <section class="section container two-col">
+    <img src={site.photos.atWork} alt={`${site.name} al lavoro`} width="480" height="360" />
+    <div>
+      <h2>La mia storia</h2>
+      <p>
+        Ho iniziato come <strong>produttore di serramenti</strong>, imparando il mestiere dalla base. Sono poi passato
+        all'<strong>installazione</strong>, a contatto diretto con i clienti e con le case da servire.
+      </p>
+      <p>
+        Con gli anni ho ampliato le mie competenze: oggi lavoro anche come <strong>fabbro</strong>, nella
+        <strong>manutenzione ordinaria civile</strong> e come <strong>muratore</strong>. Un solo referente per tanti
+        lavori, con l'esperienza di chi il mestiere lo conosce da dentro.
+      </p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>Come lavoro</h2>
+      <div class="grid">
+        {qualities.map((q) => (
+          <div class="card"><h3>{q.title}</h3><p>{q.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Servizi</h2>
+    <div class="grid four">
+      {mainServices.map((s) => (
+        <div class="card"><h3>{s.title}</h3><p>{s.text}</p></div>
+      ))}
+    </div>
+    <p><a href="/servizi">Approfondisci tutti i servizi →</a></p>
+  </section>
+
+  <div class="container"><Reviews /></div>
+
+  <section class="section alt" id="contatti">
+    <div class="container">
+      <h2>Contatti</h2>
+      <div class="two-col">
+        <div>
+          <ul class="contacts">
+            <li>📞 <a href={tel}>{site.phone}</a></li>
+            <li>💬 <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li>
+            <li>✉️ <a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li>📍 {site.address}</li>
+            <li>🕗 {site.hours}</li>
+            <li>🚐 Zona servita: {site.serviceArea}</li>
+          </ul>
+        </div>
+        <iframe
+          title="Mappa della zona servita"
+          src={mapSrc}
+          width="100%"
+          height="320"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

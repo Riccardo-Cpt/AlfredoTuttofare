@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+
+const tel = `tel:${site.phone.replace(/\s/g, '')}`;
+const sections = [
+  {
+    id: 'serramenti',
+    title: 'Serramenti',
+    intro:
+      'Dopo anni come produttore e installatore, i serramenti sono il mio mestiere di base. Ti aiuto a scegliere il materiale giusto e li monto a regola d\'arte.',
+    items: [
+      'Infissi in PVC: ottimo isolamento termico e acustico, manutenzione minima',
+      'Infissi in legno: calore, eleganza e lunga durata',
+      'Alluminio e legno-alluminio per soluzioni moderne e resistenti',
+      'Sostituzione di finestre, porte-finestre e portoncini',
+      'Zanzariere, tapparelle, persiane e cassonetti',
+      'Riparazione di guarnizioni, cerniere, maniglie e vetri',
+    ],
+  },
+  {
+    id: 'fabbro',
+    title: 'Fabbro',
+    intro: 'Lavorazione del metallo su misura, con saldature solide e finiture pulite.',
+    items: [
+      'Cancelli, recinzioni e ringhiere in ferro',
+      'Grate di sicurezza e inferriate',
+      'Saldatura a filo ed elettrodo, carpenteria leggera',
+      'Scale, parapetti e piccole strutture metalliche',
+      'Riparazione e sostituzione di serrature',
+      'Verniciatura e trattamenti anticorrosione',
+    ],
+  },
+  {
+    id: 'legno',
+    title: 'Lavori in legno',
+    intro: 'Il legno è un materiale che conosco bene: lo lavoro con attenzione per risultati belli e duraturi.',
+    items: [
+      'Porte interne e scuri su misura',
+      'Pergolati, gazebo e coperture da giardino',
+      'Riparazione e restauro di infissi e porte in legno',
+      'Battiscopa, rivestimenti e scaffalature',
+      'Piccoli arredi e adattamenti su misura',
+      'Trattamento e verniciatura protettiva',
+    ],
+  },
+  {
+    id: 'manutenzione',
+    title: 'Manutenzione ordinaria',
+    intro: 'Per tutti i piccoli lavori di casa che servono davvero: un solo referente, interventi rapidi.',
+    items: [
+      'Piccoli lavori murari: ripristini, intonaci, tracce e rasature',
+      'Idraulica: riparazione perdite, sostituzione rubinetti, sifoni e sanitari',
+      'Elettrica: sostituzione prese, interruttori e punti luce',
+      'Tinteggiatura e piccole riparazioni',
+      'Montaggio e sistemazioni varie',
+    ],
+    note: 'Per impianti elettrici e idraulici complessi o certificazioni, ci si affida a professionisti abilitati.',
+  },
+];
+---
+
+<Base title="Servizi" description={`Servizi di ${site.name}: serramenti, fabbro, lavori in legno e manutenzione ordinaria civile.`}>
+  <section class="hero small-hero">
+    <div class="container">
+      <h1>I miei servizi</h1>
+      <p class="lead">Quattro competenze, un unico professionista di fiducia.</p>
+      <p class="anchors">
+        {sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+      </p>
+    </div>
+  </section>
+
+  {sections.map((s, i) => (
+    <section class={`section ${i % 2 ? 'alt' : ''}`} id={s.id}>
+      <div class={`container two-col ${i % 2 ? 'reverse' : ''}`}>
+        <div>
+          <h2>{s.title}</h2>
+          <p>{s.intro}</p>
+          <ul class="checks">{s.items.map((it) => <li>{it}</li>)}</ul>
+          {s.note && <p class="note">{s.note}</p>}
+        </div>
+        <img src={`/images/${s.id}.svg`} alt={`${s.title}: foto di esempio`} width="480" height="360" loading="lazy" />
+      </div>
+    </section>
+  ))}
+
+  <section class="section container center">
+    <h2>Hai un lavoro in mente?</h2>
+    <p>Chiamami per un preventivo.</p>
+    <p>
+      <a class="btn" href={tel}>Chiama {site.phone}</a>
+      <a class="btn outline" href="/#contatti">Tutti i contatti</a>
+    </p>
+  </section>
+</Base>

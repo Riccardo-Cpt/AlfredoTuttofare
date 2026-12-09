@@ -1,0 +1,22 @@
+---
+import { getReviews } from '../lib/reviews';
+
+const reviews = await getReviews();
+---
+
+{
+  reviews.length > 0 && (
+    <section class="section" id="recensioni">
+      <h2>Cosa dicono i clienti</h2>
+      <div class="grid">
+        {reviews.map((r) => (
+          <figure class="card">
+            <div aria-label={`${r.rating} stelle su 5`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</div>
+            <blockquote>{r.text}</blockquote>
+            <figcaption>— {r.author}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}

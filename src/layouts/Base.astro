@@ -1,0 +1,46 @@
+---
+import { site } from '../config/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Chi sono' },
+  { href: '/servizi', label: 'Servizi' },
+];
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | {site.name}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href="/">{site.name}</a>
+        <nav>
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path.replace(/\/$/, '') === n.href.replace(/\/$/, '') ? 'page' : undefined}>
+              {n.label}
+            </a>
+          ))}
+          <a class="btn small" href={`tel:${site.phone.replace(/\s/g, '')}`}>Chiama</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>© {new Date().getFullYear()} {site.name} · {site.address}</p>
+      </div>
+    </footer>
+  </body>
+</html>
