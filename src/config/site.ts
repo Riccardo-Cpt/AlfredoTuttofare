@@ -2,16 +2,16 @@
  * Configurazione unica del sito: sostituire i valori segnaposto con i dati reali.
  */
 export const site = {
-  name: 'Alfredo Rossi',
+  name: 'Alfredo Tuttofare',
   tagline: 'Serramenti, fabbro, legno e manutenzione: un solo professionista per la tua casa.',
   phone: '+39 333 123 4567',
   whatsapp: '393331234567', // formato internazionale, senza + né spazi
   email: 'info@alfredotuttofare.it',
-  address: 'Via Roma 1, 00100 Roma (RM)',
+  address: 'Via Varese 1, 00100 Carnago (VA)',
   hours: 'Lun–Sab 8:00–18:00',
-  serviceArea: 'Roma e provincia (raggio di 30 km)',
+  serviceArea: 'Varese e Milano provincia (raggio di 50 km)',
   // Mappa della zona servita (Google Maps embed, nessuna API key richiesta)
-  mapQuery: 'Roma, Italia',
+  mapQuery: 'Carnago, Italia',
   mapZoom: 9,
   photos: {
     portrait: '/images/ritratto.svg', // TODO: sostituire con foto in abiti civili
